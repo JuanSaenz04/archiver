@@ -1,7 +1,13 @@
-// The Oxc extension only finds project binaries when package.json is in the
-// opened folder, so point it at front/ explicitly.
+// Run the TypeScript and Oxc language servers from front/ so the editor uses
+// the same versions as CI. The extensions don't look for them there.
 {
   "lsp": {
+    "typescript-ls": {
+      "binary": {
+        "path": "front/node_modules/.bin/tsc",
+        "arguments": ["--lsp", "--stdio"]
+      }
+    },
     "oxlint": {
       "binary": {
         "path": "/usr/bin/env",
