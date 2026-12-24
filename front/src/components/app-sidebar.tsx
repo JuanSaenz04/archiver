@@ -87,7 +87,6 @@ export function AppSidebar({
     if (detailArchive?.id === updatedArchive.id) {
       setDetailArchive(updatedArchive);
     }
-
   };
 
   const toggleTag = (tag: string) => {
@@ -105,7 +104,7 @@ export function AppSidebar({
     <Sidebar className="absolute h-full border-r">
       <SidebarHeader>
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <h2 className="font-bold text-xl tracking-tight">Archives</h2>
+          <h2 className="text-xl font-bold tracking-tight">Archives</h2>
           <div className="flex items-center gap-1">
             {(searchQuery || selectedTags.length > 0) && (
               <Button
@@ -131,15 +130,15 @@ export function AppSidebar({
           </div>
         </div>
 
-        <div className="px-4 pb-4 space-y-2">
+        <div className="space-y-2 px-4 pb-4">
           <div className="flex items-center gap-2">
-            <div className="relative group flex-1">
-              <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
+            <div className="group relative flex-1">
+              <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
               <Input
                 placeholder="Search archives..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-9 text-sm bg-muted/50 border-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="h-9 border-none bg-muted/50 pl-9 text-sm focus-visible:ring-1 focus-visible:ring-ring"
               />
             </div>
 
@@ -149,9 +148,9 @@ export function AppSidebar({
                   variant="outline"
                   size="sm"
                   className={cn(
-                    "h-9 px-3 text-xs gap-1",
+                    "h-9 gap-1 px-3 text-xs",
                     selectedTags.length > 0 &&
-                      "bg-primary/10 border-primary/20",
+                      "border-primary/20 bg-primary/10",
                   )}
                 >
                   <Filter className="size-3" />
@@ -159,7 +158,7 @@ export function AppSidebar({
                   {selectedTags.length > 0 && (
                     <Badge
                       variant="secondary"
-                      className="h-4 px-1 text-[10px] ml-1 bg-primary text-primary-foreground hover:bg-primary/90"
+                      className="ml-1 h-4 bg-primary px-1 text-[10px] text-primary-foreground hover:bg-primary/90"
                     >
                       {selectedTags.length}
                     </Badge>
@@ -168,17 +167,17 @@ export function AppSidebar({
               </PopoverTrigger>
               <PopoverContent className="w-56 p-2" align="end">
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold px-2 py-1 text-muted-foreground uppercase tracking-wider">
+                  <div className="px-2 py-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                     Filter by Tags
                   </div>
-                  <div className="max-h-60 overflow-y-auto space-y-1 pr-1">
+                  <div className="max-h-60 space-y-1 overflow-y-auto pr-1">
                     {allTags.length > 0 ? (
                       allTags.map((tag) => (
                         <button
                           key={tag}
                           onClick={() => toggleTag(tag)}
                           className={cn(
-                            "flex items-center justify-between w-full px-2 py-1.5 text-sm rounded-md transition-colors",
+                            "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors",
                             selectedTags.includes(tag)
                               ? "bg-primary text-primary-foreground"
                               : "hover:bg-muted",
@@ -194,7 +193,7 @@ export function AppSidebar({
                         </button>
                       ))
                     ) : (
-                      <div className="text-xs text-muted-foreground px-2 py-4 text-center">
+                      <div className="px-2 py-4 text-center text-xs text-muted-foreground">
                         No tags found
                       </div>
                     )}
@@ -203,7 +202,7 @@ export function AppSidebar({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="w-full h-8 text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
+                      className="h-8 w-full text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                       onClick={() => setSelectedTags([])}
                     >
                       Clear selected
@@ -215,17 +214,17 @@ export function AppSidebar({
           </div>
 
           {selectedTags.length > 0 && (
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-1">
               {selectedTags.map((tag) => (
                 <Badge
                   key={tag}
                   variant="secondary"
-                  className="h-6 gap-1 pr-1 pl-2 text-[11px] whitespace-nowrap bg-primary/10 text-primary border-primary/20"
+                  className="h-6 gap-1 border-primary/20 bg-primary/10 pr-1 pl-2 text-[11px] whitespace-nowrap text-primary"
                 >
                   {tag}
                   <button
                     onClick={() => toggleTag(tag)}
-                    className="hover:bg-primary/20 rounded-full p-0.5"
+                    className="rounded-full p-0.5 hover:bg-primary/20"
                     aria-label={`Remove ${tag} filter`}
                   >
                     <X className="size-3" />
@@ -284,23 +283,23 @@ export function AppSidebar({
                   ))
                 ) : (
                   <div className="px-4 py-8 text-center">
-                    <div className="text-sm text-muted-foreground font-medium">
+                    <div className="text-sm font-medium text-muted-foreground">
                       No archives found
                     </div>
-                    <p className="text-xs text-muted-foreground/70 mt-1">
+                    <p className="mt-1 text-xs text-muted-foreground/70">
                       Try adjusting your filters
                     </p>
                   </div>
                 )
               ) : (
-                <div className="px-4 py-8 space-y-4">
+                <div className="space-y-4 px-4 py-8">
                   {[1, 2, 3, 4, 5].map((i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-2 animate-pulse"
+                      className="flex animate-pulse items-center gap-2"
                     >
-                      <div className="size-4 bg-muted rounded" />
-                      <div className="h-4 bg-muted rounded w-full" />
+                      <div className="size-4 rounded bg-muted" />
+                      <div className="h-4 w-full rounded bg-muted" />
                     </div>
                   ))}
                 </div>

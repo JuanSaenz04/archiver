@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortTailwindcss": {
+    "stylesheet": "./src/index.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": [
+    ".vite",
+    "dist",
+    "public/replay",
+    "src/routeTree.gen.ts",
+    "pnpm-lock.yaml"
+  ]
+}
