@@ -1,0 +1,26 @@
+// The Oxc extension only finds project binaries when package.json is in the
+// opened folder, so point it at front/ explicitly.
+{
+  "lsp": {
+    "oxlint": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": ["node", "front/node_modules/oxlint/bin/oxlint", "--lsp"],
+        "env": {
+          "OXLINT_TSGOLINT_PATH": "front/node_modules/.bin/tsrs-lint"
+        }
+      },
+      "initialization_options": {
+        "settings": {
+          "configPath": "front/.oxlintrc.json"
+        }
+      }
+    },
+    "oxfmt": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": ["node", "front/node_modules/oxfmt/bin/oxfmt", "--lsp"]
+      }
+    }
+  }
+}
