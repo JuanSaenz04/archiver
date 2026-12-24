@@ -1,0 +1,32 @@
+// Run the TypeScript and Oxc language servers from front/ so the editor uses
+// the same versions as CI. The extensions don't look for them there.
+{
+  "lsp": {
+    "typescript-ls": {
+      "binary": {
+        "path": "front/node_modules/.bin/tsc",
+        "arguments": ["--lsp", "--stdio"]
+      }
+    },
+    "oxlint": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": ["node", "front/node_modules/oxlint/bin/oxlint", "--lsp"],
+        "env": {
+          "OXLINT_TSGOLINT_PATH": "front/node_modules/.bin/tsrs-lint"
+        }
+      },
+      "initialization_options": {
+        "settings": {
+          "configPath": "front/.oxlintrc.json"
+        }
+      }
+    },
+    "oxfmt": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": ["node", "front/node_modules/oxfmt/bin/oxfmt", "--lsp"]
+      }
+    }
+  }
+}

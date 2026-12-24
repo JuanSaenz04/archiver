@@ -1,10 +1,10 @@
 module github.com/JuanSaenz04/archiver
 
-go 1.27.1
+go 1.27.5
 
 require (
 	github.com/alicebob/miniredis/v2 v2.35.0
-	github.com/labstack/echo/v5 v5.4.0
+	github.com/labstack/echo/v5 v5.4.1
 	github.com/redis/go-redis/v9 v9.17.2
 	github.com/stretchr/testify v1.11.1
 	modernc.org/sqlite v1.55.0
